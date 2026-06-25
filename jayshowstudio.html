@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jay Show Studio — Real Talk. Real Stories. Real Inspiration.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#7B2FBE;
+    --purple-bright:#A24DFF;
+    --purple-deep:#3D1466;
+    --gold:#FFB627;
+    --orange:#FF7A18;
+    --black:#0B0710;
+    --panel:#140C1C;
+    --panel-2:#1C1228;
+    --white:#FFFFFF;
+    --muted:#B9A9CC;
+    --line:rgba(162,77,255,.22);
+    --grad:linear-gradient(90deg,var(--purple-bright),var(--gold));
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--black);
+    color:var(--white);
+    font-family:'Archivo',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--purple-bright);color:#fff}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  .display{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.92}
+  .eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;background:rgba(11,7,16,.55);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:background .3s}
+  nav.scrolled{background:rgba(11,7,16,.92)}
+  .brand{display:flex;align-items:center;gap:12px;font-family:'Anton';font-size:1.25rem;text-transform:uppercase;letter-spacing:.02em}
+  .brand .mic{width:34px;height:34px;border-radius:50%;background:var(--grad);display:grid;place-items:center;flex:none}
+  .brand .mic svg{width:17px;height:17px}
+  .navlinks{display:flex;gap:30px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+  .navlinks a{color:var(--muted);transition:color .2s}
+  .navlinks a:hover{color:var(--white)}
+  .nav-cta{border:1px solid var(--purple-bright);padding:9px 18px;border-radius:40px;color:#fff !important;font-weight:700;transition:.25s}
+  .nav-cta:hover{background:var(--purple-bright)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .burger span{width:24px;height:2px;background:#fff;border-radius:2px}
+
+  /* HERO */
+  header{position:relative;min-height:100vh;display:flex;align-items:center;
+    background:
+      radial-gradient(1200px 600px at 78% 18%,rgba(123,47,190,.45),transparent 60%),
+      radial-gradient(900px 500px at 12% 92%,rgba(255,122,24,.14),transparent 55%),
+      var(--black);
+    overflow:hidden}
+  .hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.35;mask-image:radial-gradient(circle at 50% 40%,#000 30%,transparent 80%)}
+  .hero-inner{position:relative;z-index:2;padding:120px 0 80px}
+  .hero-eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:22px;opacity:0;animation:rise .8s .1s forwards}
+  .hero-eyebrow .ln{height:1px;width:54px;background:var(--grad)}
+  h1.hero{font-size:clamp(3.2rem,11vw,9rem);margin-bottom:8px}
+  .hero-line-1{opacity:0;animation:rise .9s .2s forwards}
+  .hero-line-2{opacity:0;animation:rise .9s .34s forwards}
+  .hero-sub{max-width:540px;color:var(--muted);font-size:1.12rem;margin:26px 0 36px;opacity:0;animation:rise .9s .5s forwards}
+  .hero-sub b{color:#fff;font-weight:700}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:rise .9s .64s forwards}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:46px;font-weight:700;font-size:.92rem;letter-spacing:.04em;text-transform:uppercase;transition:.25s}
+  .btn-primary{background:var(--grad);color:#1a0f29}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(162,77,255,.4)}
+  .btn-ghost{border:1px solid var(--line);color:#fff}
+  .btn-ghost:hover{border-color:var(--purple-bright);background:rgba(162,77,255,.1)}
+  .scroll-cue{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+  .scroll-cue .dot{width:22px;height:36px;border:1px solid var(--muted);border-radius:14px;position:relative}
+  .scroll-cue .dot::after{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:3px;height:7px;border-radius:3px;background:var(--gold);animation:scrolldot 1.6s infinite}
+  @keyframes scrolldot{0%{opacity:0;top:7px}40%{opacity:1}100%{opacity:0;top:20px}}
+
+  /* FILM STRIP signature */
+  .filmstrip{display:flex;gap:0;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#070409;padding:14px 0}
+  .filmtrack{display:flex;gap:14px;animation:slide 38s linear infinite}
+  .frame{flex:none;width:190px;height:120px;border-radius:8px;background:var(--panel-2);position:relative;overflow:hidden;border:2px solid #000;box-shadow:inset 0 0 0 4px #0b0710}
+  .frame::before,.frame::after{content:"";position:absolute;left:0;right:0;height:9px;background-image:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 18px);opacity:.8}
+  .frame::before{top:0}.frame::after{bottom:0}
+  .frame .inner{position:absolute;inset:11px 8px;border-radius:5px;display:grid;place-items:center;font-family:'Anton';font-size:.78rem;letter-spacing:.12em;color:rgba(255,255,255,.78);text-align:center;text-transform:uppercase}
+  .f1{background:linear-gradient(135deg,#3D1466,#7B2FBE)}
+  .f2{background:linear-gradient(135deg,#7B2FBE,#A24DFF)}
+  .f3{background:linear-gradient(135deg,#5a1f8f,#FF7A18)}
+  .f4{background:linear-gradient(135deg,#2a0d47,#A24DFF)}
+  .f5{background:linear-gradient(135deg,#7B2FBE,#FFB627)}
+  .f6{background:linear-gradient(135deg,#1C1228,#7B2FBE)}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* SECTION shell */
+  section{padding:108px 0}
+  .sec-head{margin-bottom:54px}
+  .sec-head h2{font-size:clamp(2.2rem,5vw,3.6rem);margin:14px 0 0}
+
+  /* ABOUT */
+  #about{background:linear-gradient(180deg,var(--black),#0e0816)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .host-card{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:
+    radial-gradient(600px 400px at 30% 20%,rgba(162,77,255,.4),transparent 60%),var(--panel);aspect-ratio:4/5;display:grid;place-items:center}
+  .host-card .mic-big{width:128px;height:128px;border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 0 60px rgba(162,77,255,.5)}
+  .host-card .mic-big svg{width:62px;height:62px}
+  .host-card .tag{position:absolute;bottom:20px;left:20px;font-family:'Anton';font-size:1.1rem;text-transform:uppercase;letter-spacing:.04em}
+  .host-card .ph-note{position:absolute;top:16px;right:16px;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line);padding:4px 8px;border-radius:6px}
+  .about-copy h3{font-family:'Anton';font-size:clamp(2.4rem,6vw,4rem);text-transform:uppercase;line-height:.95;margin-bottom:20px}
+  .about-copy p{color:var(--muted);margin-bottom:16px}
+  .about-copy p b{color:#fff;font-weight:600}
+  .driven{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;font-family:'Anton';text-transform:uppercase;font-size:1.15rem;letter-spacing:.03em}
+  .driven span{padding:6px 0}
+  .driven .p1{color:var(--gold)}
+  .driven .p2{color:var(--purple-bright)}
+  .driven .p3{color:var(--orange)}
+  .driven .bar{color:var(--muted)}
+
+  /* EPISODES */
+  #episodes{background:#0e0816}
+  .ep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .ep{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.3s;cursor:pointer}
+  .ep:hover{transform:translateY(-6px);border-color:var(--purple-bright);box-shadow:0 20px 50px rgba(123,47,190,.28)}
+  .ep .thumb{aspect-ratio:16/9;position:relative;display:grid;place-items:center}
+  .ep .thumb .play{width:54px;height:54px;border-radius:50%;background:rgba(11,7,16,.6);backdrop-filter:blur(4px);display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);transition:.25s}
+  .ep:hover .play{background:var(--grad);transform:scale(1.08)}
+  .ep .play svg{width:20px;height:20px;margin-left:3px}
+  .ep .num{position:absolute;top:12px;left:14px;font-family:'Anton';font-size:.78rem;letter-spacing:.1em;color:rgba(255,255,255,.85)}
+  .ep .body{padding:20px}
+  .ep .body .k{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .ep .body h4{font-size:1.06rem;margin:8px 0 10px;line-height:1.25}
+  .ep .body p{font-size:.86rem;color:var(--muted)}
+  .t1{background:linear-gradient(135deg,#3D1466,#7B2FBE)}
+  .t2{background:linear-gradient(135deg,#5a1f8f,#FF7A18)}
+  .t3{background:linear-gradient(135deg,#2a0d47,#A24DFF)}
+  .t4{background:linear-gradient(135deg,#7B2FBE,#FFB627)}
+  .t5{background:linear-gradient(135deg,#1C1228,#A24DFF)}
+  .t6{background:linear-gradient(135deg,#3D1466,#FF7A18)}
+
+  /* SUBSCRIBE bar */
+  #subscribe{background:linear-gradient(180deg,#0e0816,var(--black))}
+  .sub-panel{border:1px solid var(--line);border-radius:22px;background:
+    radial-gradient(700px 300px at 80% 10%,rgba(123,47,190,.35),transparent 60%),var(--panel);
+    padding:54px 48px;text-align:center}
+  .sub-panel h2{font-family:'Anton';text-transform:uppercase;font-size:clamp(2rem,5vw,3.2rem);line-height:.96;margin-bottom:10px}
+  .sub-panel p{color:var(--muted);margin-bottom:30px}
+  .platforms{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+  .plat{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:44px;border:1px solid var(--line);font-weight:700;font-size:.85rem;transition:.25s}
+  .plat:hover{border-color:var(--purple-bright);background:rgba(162,77,255,.12);transform:translateY(-2px)}
+  .plat svg{width:18px;height:18px}
+
+  /* CONTACT / FOOTER */
+  footer{background:var(--black);border-top:1px solid var(--line);padding:80px 0 36px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;margin-bottom:54px}
+  .foot-brand .brand{margin-bottom:18px;font-size:1.5rem}
+  .foot-brand p{color:var(--muted);max-width:320px;font-size:.92rem}
+  .foot-col h5{font-family:'Anton';text-transform:uppercase;letter-spacing:.06em;font-size:.95rem;margin-bottom:18px;color:var(--gold)}
+  .foot-col a{display:block;color:var(--muted);margin-bottom:11px;font-size:.92rem;transition:color .2s}
+  .foot-col a:hover{color:#fff}
+  .phone{font-family:'Anton';font-size:1.6rem;letter-spacing:.02em}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;color:var(--muted);font-size:.8rem}
+  .socials{display:flex;gap:14px}
+  .socials a{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.25s}
+  .socials a:hover{background:var(--grad);border-color:transparent}
+  .socials svg{width:16px;height:16px}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .hero-eyebrow,.hero-line-1,.hero-line-2,.hero-sub,.hero-actions{transform:translateY(24px)}
+
+  @media(max-width:880px){
+    .navlinks{display:none}
+    .burger{display:flex}
+    .about-grid{grid-template-columns:1fr;gap:36px}
+    .ep-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr;gap:32px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+    .reveal{opacity:1;transform:none}
+    .hero-eyebrow,.hero-line-1,.hero-line-2,.hero-sub,.hero-actions{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#top" class="brand">
+    <span class="mic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Z" fill="#1a0f29"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="#1a0f29" stroke-width="2" stroke-linecap="round"/></svg></span>
+    Jay Show Studio
+  </a>
+  <div class="navlinks">
+    <a href="#about">The Host</a>
+    <a href="#episodes">Episodes</a>
+    <a href="#subscribe">Listen</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </div>
+  <div class="burger" onclick="document.querySelector('.navlinks').classList.toggle('show')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="top">
+  <div class="hero-grid"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-eyebrow">
+      <span class="ln"></span>
+      <span class="eyebrow">The Jay Show Podcast</span>
+    </div>
+    <h1 class="hero display">
+      <span class="hero-line-1" style="display:block">Real Talk.</span>
+      <span class="hero-line-2 grad-text" style="display:block">Real Stories.</span>
+    </h1>
+    <p class="hero-sub">Hosted by <b>Jamell Briggs</b>, the Jay Show explores culture, creativity, and the conversations that move us. Honest, fresh, and always engaging.</p>
+    <div class="hero-actions">
+      <a href="#episodes" class="btn btn-primary">Watch Episodes
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#1a0f29" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#about" class="btn btn-ghost">Meet the Host</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span class="dot"></span>Scroll</div>
+</header>
+
+<!-- FILM STRIP signature -->
+<div class="filmstrip" aria-hidden="true">
+  <div class="filmtrack" id="ftrack"></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="host-card reveal">
+        <span class="ph-note">Your photo here</span>
+        <div class="mic-big"><svg viewBox="0 0 24 24" fill="none"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Z" fill="#1a0f29"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="#1a0f29" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <span class="tag grad-text">Jamell Briggs</span>
+      </div>
+      <div class="about-copy reveal">
+        <span class="eyebrow">Meet the Host</span>
+        <h3>Jamell <span class="grad-text">Briggs</span></h3>
+        <p>Jamell Briggs is an inspiring production engineer with a deep passion for music, creativity, and family. <b>Known for his bright personality and uplifting spirit, he brings joy wherever he goes</b> — always aiming to put a smile on someone's face.</p>
+        <p>Navigating life with a different set of abilities, Jamell uses his journey as a source of strength and motivation. Through his work, his words, and his example, he reminds everyone that purpose, passion, and perseverance can overcome any challenge.</p>
+        <div class="driven">
+          <span class="bar">Driven by</span>
+          <span class="p1">Purpose</span><span class="bar">|</span>
+          <span class="p2">Passion</span><span class="bar">&amp;</span>
+          <span class="p3">Perseverance</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EPISODES -->
+<section id="episodes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">From the Studio</span>
+      <h2 class="display">Latest <span class="grad-text">Episodes</span></h2>
+    </div>
+    <div class="ep-grid" id="epgrid"></div>
+  </div>
+</section>
+
+<!-- SUBSCRIBE -->
+<section id="subscribe">
+  <div class="wrap">
+    <div class="sub-panel reveal">
+      <span class="eyebrow">Never Miss a Drop</span>
+      <h2>Listen on your<br><span class="grad-text">favorite platform</span></h2>
+      <p>New conversations every week. Subscribe and tune in.</p>
+      <div class="platforms">
+        <a href="#" class="plat"><svg viewBox="0 0 24 24" fill="#FF0000"><path d="M23 12s0-3.9-.5-5.7a3 3 0 0 0-2.1-2.1C18.6 3.7 12 3.7 12 3.7s-6.6 0-8.4.5A3 3 0 0 0 1.5 6.3C1 8.1 1 12 1 12s0 3.9.5 5.7a3 3 0 0 0 2.1 2.1c1.8.5 8.4.5 8.4.5s6.6 0 8.4-.5a3 3 0 0 0 2.1-2.1C23 15.9 23 12 23 12ZM9.8 15.5v-7l6 3.5-6 3.5Z"/></svg>YouTube</a>
+        <a href="#" class="plat"><svg viewBox="0 0 24 24" fill="#1DB954"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.6 14.4a.6.6 0 0 1-.86.2c-2.35-1.44-5.3-1.76-8.79-.96a.62.62 0 1 1-.28-1.2c3.8-.88 7.08-.5 9.72 1.1a.6.6 0 0 1 .2.86Zm1.23-2.74a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 1 1-.45-1.49c3.63-1.1 8.15-.56 11.24 1.33a.78.78 0 0 1 .25 1.07Zm.1-2.85C14.83 8.96 9.4 8.78 6.3 9.72a.93.93 0 1 1-.54-1.78c3.56-1.08 9.56-.87 13.33 1.37a.93.93 0 1 1-.95 1.6Z"/></svg>Spotify</a>
+        <a href="#" class="plat"><svg viewBox="0 0 24 24" fill="#A24DFF"><path d="M12 2a10 10 0 0 0-1.6 19.87c.25.05.34-.11.34-.24v-1.4c-2.5.46-3.03-1.06-3.03-1.06-.4-1.04-1-1.32-1-1.32-.82-.56.06-.55.06-.55.9.06 1.38.93 1.38.93.8 1.38 2.1.98 2.6.75.08-.58.32-.98.57-1.2-2-.23-4.1-1-4.1-4.45 0-.98.35-1.78.92-2.4-.1-.23-.4-1.15.08-2.4 0 0 .76-.24 2.48.92a8.6 8.6 0 0 1 4.5 0c1.72-1.16 2.47-.92 2.47-.92.49 1.25.18 2.17.09 2.4.57.62.92 1.42.92 2.4 0 3.46-2.1 4.22-4.11 4.44.33.28.61.83.61 1.67v2.47c0 .13.09.29.34.24A10 10 0 0 0 12 2Z"/></svg>Apple Podcasts</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER / CONTACT -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="brand">
+          <span class="mic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Z" fill="#1a0f29"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="#1a0f29" stroke-width="2" stroke-linecap="round"/></svg></span>
+          Jay Show Studio
+        </a>
+        <p>Real talk, real stories, and real inspiration. Culture, creativity, and the conversations that move us.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Follow</h5>
+        <a href="https://instagram.com/thejayshowpodcast" target="_blank">Instagram · @thejayshowpodcast</a>
+        <a href="https://youtube.com/@thejayshowstudio" target="_blank">YouTube · @thejayshowstudio</a>
+        <a href="https://tiktok.com/@thejayshowstudio" target="_blank">TikTok · @thejayshowstudio</a>
+      </div>
+      <div class="foot-col">
+        <h5>Contact Us</h5>
+        <a href="tel:3233802057" class="phone grad-text">323-380-2057</a>
+        <a href="mailto:jayb@jayshowstudio.com">jayb@jayshowstudio.com</a>
+        <a href="https://www.jayshowstudio.com" target="_blank">www.jayshowstudio.com</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Jay Show Studio. All rights reserved.</span>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2.2c3.2 0 3.6 0 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.26.07 1.64.07 4.81s0 3.55-.07 4.81c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.26.06-1.64.07-4.85.07s-3.6 0-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9c-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.2 15.55 2.2 15.17 2.2 12s0-3.55.07-4.81c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.45 2.2 8.83 2.2 12 2.2Zm0 1.8c-3.14 0-3.5 0-4.74.07-.89.04-1.37.19-1.69.31-.42.17-.73.36-1.05.68-.32.32-.51.63-.68 1.05-.12.32-.27.8-.31 1.69C3.26 9.04 3.26 9.4 3.26 12s0 2.96.07 4.2c.04.89.19 1.37.31 1.69.17.42.36.73.68 1.05.32.32.63.51 1.05.68.32.12.8.27 1.69.31 1.24.07 1.6.07 4.74.07s3.5 0 4.74-.07c.89-.04 1.37-.19 1.69-.31.42-.17.73-.36 1.05-.68.32-.32.51-.63.68-1.05.12-.32.27-.8.31-1.69.07-1.24.07-1.6.07-4.2s0-2.96-.07-4.2c-.04-.89-.19-1.37-.31-1.69a2.8 2.8 0 0 0-.68-1.05 2.8 2.8 0 0 0-1.05-.68c-.32-.12-.8-.27-1.69-.31C15.5 4 15.14 4 12 4Zm0 3.06A4.94 4.94 0 1 1 12 17a4.94 4.94 0 0 1 0-9.88Zm0 1.8a3.14 3.14 0 1 0 0 6.28 3.14 3.14 0 0 0 0-6.28Zm5.14-.7a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0Z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="#fff"><path d="M23 12s0-3.9-.5-5.7a3 3 0 0 0-2.1-2.1C18.6 3.7 12 3.7 12 3.7s-6.6 0-8.4.5A3 3 0 0 0 1.5 6.3C1 8.1 1 12 1 12s0 3.9.5 5.7a3 3 0 0 0 2.1 2.1c1.8.5 8.4.5 8.4.5s6.6 0 8.4-.5a3 3 0 0 0 2.1-2.1C23 15.9 23 12 23 12ZM9.8 15.5v-7l6 3.5-6 3.5Z"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="#fff"><path d="M16.5 2c.3 2.1 1.6 3.6 3.5 3.9v2.6c-1.3.1-2.5-.3-3.6-1v6.4c0 3.6-2.9 5.9-5.9 5.9-2.9 0-5.4-2.1-5.4-5.2 0-3.4 3-5.6 6.4-5.1v2.7c-.4-.1-.8-.2-1.2-.2-1.4 0-2.6 1.1-2.6 2.6 0 1.5 1.1 2.6 2.6 2.6 1.5 0 2.7-1.2 2.7-2.9V2h3.1Z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // nav scroll
+  addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>40));
+
+  // film strip frames
+  const labels=['Real Talk','Studio Sessions','Culture','Creativity','The Guests','Behind the Mic','Real Stories','Conversations'];
+  const cls=['f1','f2','f3','f4','f5','f6'];
+  const track=document.getElementById('ftrack');
+  let strip='';
+  for(let r=0;r<2;r++){ // duplicate for seamless loop
+    labels.forEach((l,i)=>{ strip+=`<div class="frame"><div class="inner ${cls[i%6]}">${l}</div></div>`; });
+  }
+  track.innerHTML=strip;
+
+  // episodes
+  const eps=[
+    {k:'Episode 01',t:'Finding Your Purpose Through the Grind',d:'Jamell opens up about building the studio from the ground up and the mindset that keeps it moving.',c:'t1'},
+    {k:'Episode 02',t:'Creativity, Faith & Staying Grounded',d:'A candid conversation on balancing big dreams with the values that hold it all together.',c:'t2'},
+    {k:'Episode 03',t:'Real Talk: Overcoming Any Obstacle',d:'Turning a different set of abilities into a source of strength, motivation, and momentum.',c:'t3'},
+    {k:'Episode 04',t:'The Sound Behind the Show',d:'Inside the production engineer\'s chair — how the Jay Show gets its signature feel.',c:'t4'},
+    {k:'Episode 05',t:'Community, Culture & Connection',d:'Why lifting others up is at the center of everything the studio stands for.',c:'t5'},
+    {k:'Episode 06',t:'Conversations That Move Us',d:'The guests, the stories, and the moments that make every episode worth pressing play.',c:'t6'},
+  ];
+  const playSVG='<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>';
+  document.getElementById('epgrid').innerHTML=eps.map((e,i)=>`
+    <article class="ep reveal">
+      <div class="thumb ${e.c}">
+        <span class="num">${String(i+1).padStart(2,'0')}</span>
+        <span class="play">${playSVG}</span>
+      </div>
+      <div class="body">
+        <span class="k">${e.k}</span>
+        <h4>${e.t}</h4>
+        <p>${e.d}</p>
+      </div>
+    </article>`).join('');
+
+  // reveal on scroll
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
